@@ -1,7 +1,6 @@
 import pandas as pd
-
-from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
 
 
 def encode_features(
@@ -20,7 +19,7 @@ def encode_features(
         transform_pipeline[label] = encoder
 
     features["weekday"] = features["weekday"].astype(int)
-    return dict(features=features, transform_pipeline=transform_pipeline)
+    return {"features": features, "transform_pipeline": transform_pipeline}
 
 
 def split_dataset(dataset: pd.DataFrame, test_ratio: float) -> dict[str, pd.DataFrame]:
@@ -30,4 +29,4 @@ def split_dataset(dataset: pd.DataFrame, test_ratio: float) -> dict[str, pd.Data
 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_ratio, random_state=40)
 
-    return dict(X_train=X_train, y_train=y_train, X_test=X_test, y_test=y_test)
+    return {"X_train": X_train, "y_train": y_train, "X_test": X_test, "y_test": y_test}

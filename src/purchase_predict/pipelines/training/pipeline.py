@@ -13,7 +13,7 @@ def create_pipeline(**kwargs) -> Pipeline:
             Node(
                 auto_ml,
                 ["X_train", "y_train", "X_test", "y_test", "params:automl_max_evals"],
-                dict(model="model"),
+                {"model": "model"},
             )
         ]
     )

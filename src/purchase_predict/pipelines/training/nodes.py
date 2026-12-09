@@ -3,21 +3,17 @@ This is a boilerplate pipeline 'training'
 generated using Kedro 1.9.0
 """
 
+import warnings
+from collections.abc import Callable
+from typing import Any, TypedDict
+
 import numpy as np
 import pandas as pd
-
-from collections.abc import Callable
-
+from hyperopt import fmin, hp, tpe
+from lightgbm.sklearn import LGBMClassifier
 from sklearn.base import BaseEstimator, clone
 from sklearn.metrics import f1_score
 from sklearn.model_selection import RepeatedKFold
-
-from lightgbm.sklearn import LGBMClassifier
-
-from typing import Any, TypedDict
-from hyperopt import hp, tpe, fmin
-
-import warnings
 
 warnings.filterwarnings("ignore")
 
@@ -164,4 +160,4 @@ def auto_ml(
 
     # In case we have multiple models
     best_model = max(opt_models, key=lambda x: x["score"])
-    return dict(model=best_model)
+    return {"model": best_model}

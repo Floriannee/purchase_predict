@@ -3,9 +3,9 @@ This is a boilerplate pipeline 'loading'
 generated using Kedro 1.9.0
 """
 
-import pandas as pd
 import glob
 
+import pandas as pd
 from google.cloud import storage
 
 
@@ -15,7 +15,7 @@ def load_csv_from_bucket(project: str, bucket_path: str) -> pd.DataFrame:
     """
     storage_client = storage.Client()
     bucket_name = bucket_path.split("/")[0]
-    folder = "/".join(bucket_path.split("/")[1:]) + "/part-"
+    folder = "/".join(bucket_path.split("/")[1:]) + "/"
 
     for blob in storage_client.list_blobs(bucket_name, prefix=folder):
         filename = blob.name.split("/")[-1]
