@@ -1,0 +1,78 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.1",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "795169dc17ec61efafb0dd89068fe3ff",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "55720fd05c3c06296c272319b17f1eb7",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "FileNotFoundError",
+          "evalue": "[Errno 2] No such file or directory: 'data/06_model/model.pkl'",
+          "traceback": [
+            "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_16457/__marimo__cell_MJUe_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">loaded</span> <span class=\"o\">=</span> <span class=\"n\">joblib</span><span class=\"o\">.</span><span class=\"n\">load</span><span class=\"p\">(</span><span class=\"n\">os</span><span class=\"o\">.</span><span class=\"n\">path</span><span class=\"o\">.</span><span class=\"n\">expanduser</span><span class=\"p\">(</span><span class=\"s2\">\"data/06_model/model.pkl\"</span><span class=\"p\">))</span>\n<span class=\"w\">             </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"/home/flo/MLOps/.venv/lib/python3.12/site-packages/joblib/numpy_pickle.py\"</span>, line <span class=\"m\">741</span>, in <span class=\"n\">load</span>\n<span class=\"w\">    </span><span class=\"k\">with</span> <span class=\"nb\">open</span><span class=\"p\">(</span><span class=\"n\">filename</span><span class=\"p\">,</span> <span class=\"s2\">\"rb\"</span><span class=\"p\">)</span> <span class=\"k\">as</span> <span class=\"n\">f</span><span class=\"p\">:</span>\n<span class=\"w\">         </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"gr\">FileNotFoundError</span>: <span class=\"n\">[Errno 2] No such file or directory: 'data/06_model/model.pkl'</span>\n</pre></div>\n</span>"
+          ],
+          "code": "loaded = joblib.load(os.path.expanduser(\"data/06_model/model.pkl\"))\nmodel = loaded[\"model\"] if isinstance(loaded, dict) else loaded\n\nX_test = pd.read_csv(os.path.expanduser(\"data/05_model_input/X_test.csv\"))\ny_test = pd.read_csv(os.path.expanduser(\"data/05_model_input/y_test.csv\")).values.flatten()"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_16457/__marimo__cell_MJUe_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">loaded</span> <span class=\"o\">=</span> <span class=\"n\">joblib</span><span class=\"o\">.</span><span class=\"n\">load</span><span class=\"p\">(</span><span class=\"n\">os</span><span class=\"o\">.</span><span class=\"n\">path</span><span class=\"o\">.</span><span class=\"n\">expanduser</span><span class=\"p\">(</span><span class=\"s2\">\"data/06_model/model.pkl\"</span><span class=\"p\">))</span>\n<span class=\"w\">             </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"/home/flo/MLOps/.venv/lib/python3.12/site-packages/joblib/numpy_pickle.py\"</span>, line <span class=\"m\">741</span>, in <span class=\"n\">load</span>\n<span class=\"w\">    </span><span class=\"k\">with</span> <span class=\"nb\">open</span><span class=\"p\">(</span><span class=\"n\">filename</span><span class=\"p\">,</span> <span class=\"s2\">\"rb\"</span><span class=\"p\">)</span> <span class=\"k\">as</span> <span class=\"n\">f</span><span class=\"p\">:</span>\n<span class=\"w\">         </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"gr\">FileNotFoundError</span>: <span class=\"n\">[Errno 2] No such file or directory: 'data/06_model/model.pkl'</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback",
+          "code": "loaded = joblib.load(os.path.expanduser(\"data/06_model/model.pkl\"))\nmodel = loaded[\"model\"] if isinstance(loaded, dict) else loaded\n\nX_test = pd.read_csv(os.path.expanduser(\"data/05_model_input/X_test.csv\"))\ny_test = pd.read_csv(os.path.expanduser(\"data/05_model_input/y_test.csv\")).values.flatten()"
+        }
+      ]
+    },
+    {
+      "id": "vblA",
+      "code_hash": "5918d32691d8a4e7f31e4cd84369d290",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": [],
+          "code": "x_unit = X_test.loc[[4720], :].copy()\nx_unit_plus = x_unit.copy()\nx_unit_plus[\"price\"] += 1\nx_unit_minus = x_unit.copy()\nx_unit_minus[\"price\"] -= 1\n\nproba_base = model.predict_proba(x_unit)[0, 1] * 100\nproba_plus = model.predict_proba(x_unit_plus)[0, 1] * 100\nproba_minus = model.predict_proba(x_unit_minus)[0, 1] * 100\n\nX_test_price = X_test[X_test[\"price\"] > 1].copy()\nX_test_price_plus = X_test_price.copy()\nX_test_price_plus[\"price\"] += 1\nX_test_price_minus = X_test_price.copy()\nX_test_price_minus[\"price\"] -= 1\n\ny_price = pd.DataFrame(index=X_test_price.index)\ny_price[\"y\"] = model.predict_proba(X_test_price)[:, 1]\ny_price[\"y+\"] = model.predict_proba(X_test_price_plus)[:, 1]\ny_price[\"y-\"] = model.predict_proba(X_test_price_minus)[:, 1]\ny_price[\"abs_delta\"] = np.abs(y_price[\"y-\"] - y_price[\"y+\"])\n\nstd_val = y_price[\"abs_delta\"].std() * 100\nprop_val = (y_price[\"abs_delta\"] < 0.05).mean() * 100\n\nn_obs = min(1000, len(y_price))\nfig_price, ax = plt.subplots(figsize=(12, 6))\nax.plot(\n    range(n_obs),\n    y_price.sort_values(\"abs_delta\", ascending=False)[\"abs_delta\"].iloc[:n_obs],\n    lw=2,\n)\nax.set_xlabel(\"Rang de l'observation\")\nax.set_ylabel(\"Variation absolue de probabilit\u00e9\")\nax.set_title(\"Sensibilit\u00e9 des pr\u00e9dictions \u00e0 une variation de prix de \u00b11\u20ac\")\n\nstats_md = mo.md(\n    f\"\"\"\n    ### Sensibilit\u00e9 unitaire (Observation 4720) et globale\n    * **Probabilit\u00e9 initiale :** {proba_base:2.3f}%\n    * **Probabilit\u00e9 (+1\u20ac) :** {proba_plus:2.3f}%\n    * **Probabilit\u00e9 (-1\u20ac) :** {proba_minus:2.3f}%\n    * **\u00c9cart-type (`abs_delta`) :** {std_val:2.2f}%\n    * **Proportion (`abs_delta < 5%`) :** {prop_val:2.2f}%\n    \"\"\"\n)\n\nmo.vstack([stats_md, fig_price])"
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    }
+  ]
+}
